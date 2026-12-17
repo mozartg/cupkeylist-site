@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cup+key — plans</title>
+<meta name="description" content="We turn messy apartment searches into an organized list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="plans-page">
+
+<div class="notice-bar"><span class="notice-dot" aria-hidden="true"></span>Mock-up page. Checkout opens at launch.</div>
+
+<header class="p-header">
+  <div class="pwrap">
+    <div class="p-brandline">
+      <h1 class="p-h1">cup<span class="p-plus">+</span>key — plans</h1>
+      <p class="p-brand">cup+key list (roc)</p>
+    </div>
+    <div class="p-intro">
+      <p>This is the free list for the last 7 days.</p>
+      <a class="pbtn pbtn-primary" href="https://docs.google.com/spreadsheets/d/1X5OK9NecYggnqLEJkLLbeW1aHNzkkUT-51NEbDT5zFE/edit">Open the free list</a>
+    </div>
+  </div>
+</header>
+
+<main class="pwrap p-main">
+  <div class="p-grid">
+
+    <section aria-labelledby="choose-heading">
+      <h2 class="p-h2" id="choose-heading">Choose a plan</h2>
+      <p class="p-note">Three choices. Compare what each one includes, then pick one to check out.</p>
+
+      <div class="table-shell">
+        <table class="plans-table">
+          <caption class="visually-hidden">Comparison of the three cup+key plans</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="feat-col">what's included</th>
+              <th scope="col" data-col="free">
+                <span class="plan-name">Free</span>
+                <span class="plan-price">$0</span>
+                <span class="plan-period">no charge</span>
+              </th>
+              <th scope="col" data-col="p9" class="sel">
+                <span class="plan-name">$9 plan</span>
+                <span class="plan-price">$9</span>
+                <span class="plan-period">a month</span>
+              </th>
+              <th scope="col" data-col="p25">
+                <span class="plan-name">$25 plan</span>
+                <span class="plan-price">$25</span>
+                <span class="plan-period">a month</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Lists</th>
+              <td data-col="free">one a month</td>
+              <td data-col="p9" class="sel">weekly</td>
+              <td data-col="p25">weekly</td>
+            </tr>
+            <tr>
+              <th scope="row">Live alerts</th>
+              <td data-col="free"><span class="dash" role="img" aria-label="Not included">—</span></td>
+              <td data-col="p9" class="sel"><span class="dash" role="img" aria-label="Not included">—</span></td>
+              <td data-col="p25"><span class="check" role="img" aria-label="Included">✓</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Application tracking</th>
+              <td data-col="free"><span class="dash" role="img" aria-label="Not included">—</span></td>
+              <td data-col="p9" class="sel"><span class="dash" role="img" aria-label="Not included">—</span></td>
+              <td data-col="p25"><span class="check" role="img" aria-label="Included">✓</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Templates</th>
+              <td data-col="free"><span class="dash" role="img" aria-label="Not included">—</span></td>
+              <td data-col="p9" class="sel"><span class="dash" role="img" aria-label="Not included">—</span></td>
+              <td data-col="p25"><span class="check" role="img" aria-label="Included">✓</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Find a place in 60 days or less plan</th>
+              <td data-col="free"><span class="dash" role="img" aria-label="Not included">—</span></td>
+              <td data-col="p9" class="sel"><span class="dash" role="img" aria-label="Not included">—</span></td>
+              <td data-col="p25"><span class="check" role="img" aria-label="Included">✓</span></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td class="feat-col"></td>
+              <td data-col="free">
+                <button type="button" class="choose-btn" data-plan="free" aria-pressed="false">Choose free</button>
+              </td>
+              <td data-col="p9" class="sel">
+                <button type="button" class="choose-btn is-selected" data-plan="p9" aria-pressed="true">Selected — $9 a month</button>
+              </td>
+              <td data-col="p25">
+                <button type="button" class="choose-btn" data-plan="p25" aria-pressed="false">Choose $25 a month</button>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <p class="selected-line" id="selected-line" aria-live="polite">Selected plan: Weekly list — $9 a month. Review the order summary to check out.</p>
+    </section>
+
+    <aside class="summary" aria-labelledby="summary-heading">
+      <div class="summary-head">
+        <h2 id="summary-heading">Order summary</h2>
+      </div>
+      <div class="summary-body">
+
+        <div class="rochester-panel" id="rochester-panel" hidden>
+          <p class="rochester-title">Rochester — $12/month</p>
+          <p class="rochester-terms">One week free. Your free week cancels on <span id="rochester-date">the date seven days from today</span>, seven days from today.</p>
+        </div>
+
+        <form id="checkout-form" novalidate>
+          <div class="sum-rows">
+            <div class="sum-row">
+              <span class="sum-key">Plan</span>
+              <span class="sum-value" id="sum-plan">$9 a month</span>
+            </div>
+            <div class="sum-row" id="sum-lists-row">
+              <span class="sum-key">Lists</span>
+              <span class="sum-value" id="sum-lists">weekly</span>
+            </div>
+          </div>
+
+          <ul class="includes" id="includes-list">
+            <li class="inc-yes">Weekly list</li>
+            <li class="inc-no">Live alerts</li>
+            <li class="inc-no">Application tracking</li>
+            <li class="inc-no">Templates</li>
+            <li class="inc-no">Find a place in 60 days or less plan</li>
+          </ul>
+
+          <div class="sum-divider"></div>
+
+          <div class="sum-row sum-total-row">
+            <span class="sum-key">Total due today</span>
+            <span class="sum-value sum-total" id="sum-total">$9 / month</span>
+          </div>
+
+          <div class="field">
+            <label for="promo-code">Promo code</label>
+            <div class="promo-row">
+              <input type="text" id="promo-code" name="promo-code" placeholder="Enter code" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <button type="button" class="pbtn pbtn-outline promo-apply" id="promo-apply">Apply</button>
+            </div>
+            <p class="field-note">Have a Rochester code? It applies to the $9 a month plan.</p>
+            <p class="promo-status" id="promo-status" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="buyer-name">Full name</label>
+            <input type="text" id="buyer-name" name="buyer-name" placeholder="Your name" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="buyer-email">Email address</label>
+            <input type="email" id="buyer-email" name="buyer-email" placeholder="you@example.com" autocomplete="email">
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="pbtn pbtn-primary submit-btn" id="submit-btn">Complete checkout — $9 a month</button>
+          <p class="fine-print">Mock-up checkout. No payment is processed and no card details are collected.</p>
+        </form>
+
+        <div class="confirmation" id="confirmation" hidden>
+          <p class="confirm-check" aria-hidden="true">✓</p>
+          <h2 class="confirm-h2" id="confirmation-heading" tabindex="-1">Checkout complete — mock-up</h2>
+          <p class="confirm-line">This is a mock-up confirmation. Nothing was charged and nothing was recorded.</p>
+          <dl class="confirm-fields">
+            <div class="confirm-row"><dt>Plan</dt><dd id="confirm-plan"></dd></div>
+            <div class="confirm-row"><dt>Total</dt><dd id="confirm-total"></dd></div>
+            <div class="confirm-row"><dt>Name</dt><dd id="confirm-name"></dd></div>
+            <div class="confirm-row"><dt>Email</dt><dd id="confirm-email"></dd></div>
+            <div class="confirm-row"><dt>Promo code</dt><dd id="confirm-promo"></dd></div>
+          </dl>
+          <button type="button" class="pbtn pbtn-outline" id="start-over">Choose a different plan</button>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="p-footer">
+  <div class="pwrap">
+    <p>Partnerships available. Housing provider? <a href="mailto:cupkeyroc@gmail.com" aria-label="Email cup+key at cupkeyroc@gmail.com">cupkeyroc@gmail.com</a>, <a href="tel:+15853717793" aria-label="Call cup+key at (585) 371-7793">(585) 371-7793</a></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

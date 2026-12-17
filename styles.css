@@ -1,0 +1,676 @@
+/* cup+key list (roc) — production styles
+   White predominant. Navy and teal are tactical accents only.
+   Clean, structured, government-page layout. */
+
+:root {
+  --navy: #123a5c;
+  --teal: #0d6e5f;
+  --ink: #17242f;
+  --muted: #44546a;
+  --line: #d7dee6;
+  --panel: #f4f7fa;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 3px solid var(--navy);
+  padding: 0.9rem 0;
+}
+
+.brand {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+}
+
+/* Hero */
+.hero {
+  padding: 2.25rem 0 0.5rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+/* Panels */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin: 1.75rem 0;
+}
+
+.lead {
+  margin: 0 0 1.25rem;
+  font-size: 1.1875rem;
+}
+
+.support-line {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.promo-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.05em 0.35em;
+  white-space: nowrap;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid var(--navy);
+}
+
+.button-primary {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.button-secondary {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.button-secondary:hover,
+.button-secondary:focus-visible {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 2.5rem;
+  padding: 1.25rem 0 2rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.site-footer p { margin: 0; }
+
+.site-footer a {
+  color: var(--navy);
+}
+
+/* Accessibility helper */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile: buttons full-width and stacked, headline still fits one line */
+@media (max-width: 34rem) {
+  h1 { font-size: 1.65rem; }
+  .tagline { font-size: 1.1rem; }
+  .panel { padding: 1.25rem; }
+  .actions { flex-direction: column; }
+  .button { width: 100%; }
+}
+
+/* ============================================================
+   Plans checkout page (checkout.html) — its own token set.
+   Per the transfer spec the two pages do not share one palette:
+   this page is white ground, green #0e5a4d accent, ink #1c2b33,
+   1120px container, 8px buttons/inputs, 10px panels.
+   All rules are scoped under body.plans-page.
+   ============================================================ */
+
+body.plans-page {
+  --p-bg: #ffffff;
+  --p-tint: #eef4f1;
+  --p-tint-2: #f6f8f7;
+  --p-ink: #1c2b33;
+  --p-ink-soft: #43565f;
+  --p-ink-mute: #6b7d85;
+  --p-line: #d7e0dc;
+  --p-line-strong: #b9c8c1;
+  --p-accent: #0e5a4d;
+  --p-accent-dark: #0a463c;
+  --p-accent-tint: #e3efeb;
+  --p-link: #1d4e79;
+  --p-error: #a4262c;
+  --p-col-head: #dcebe5;
+  --p-col-cell: #eef6f3;
+  --p-confirm-bg: #f2f8f5;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+body.plans-page .pwrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+body.plans-page :focus-visible {
+  outline: 3px solid #7fb3a6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Notice bar */
+body.plans-page .notice-bar {
+  background: var(--p-ink);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+body.plans-page .notice-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e8b93e;
+  flex: none;
+}
+
+/* Header */
+body.plans-page .p-header {
+  background: var(--p-bg);
+  border-bottom: 1px solid var(--p-line);
+  padding: 26px 0 22px;
+}
+
+body.plans-page .p-brandline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.plans-page .p-h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 4.6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--p-ink);
+}
+
+body.plans-page .p-plus { color: var(--p-accent); }
+
+body.plans-page .p-brand {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--p-ink-soft);
+  white-space: nowrap;
+}
+
+body.plans-page .p-intro {
+  margin-top: 18px;
+  max-width: 640px;
+}
+
+body.plans-page .p-intro p {
+  margin: 0 0 14px;
+  font-size: 1.0625rem;
+}
+
+/* Buttons */
+body.plans-page .pbtn {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid var(--p-accent);
+  background: var(--p-bg);
+  color: var(--p-accent-dark);
+  font-family: inherit;
+}
+
+body.plans-page .pbtn-primary {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+  color: #ffffff;
+}
+
+body.plans-page .pbtn-primary:hover,
+body.plans-page .pbtn-primary:focus-visible {
+  background: var(--p-accent-dark);
+  border-color: var(--p-accent-dark);
+}
+
+body.plans-page .pbtn-outline {
+  background: var(--p-bg);
+  border-color: var(--p-line-strong);
+  color: var(--p-ink);
+}
+
+body.plans-page .pbtn-outline:hover,
+body.plans-page .pbtn-outline:focus-visible {
+  border-color: var(--p-accent);
+  color: var(--p-accent-dark);
+}
+
+/* Main grid */
+body.plans-page .p-main { padding-top: 30px; }
+
+body.plans-page .p-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: 28px;
+  align-items: start;
+}
+
+body.plans-page .p-h2 {
+  margin: 0 0 6px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body.plans-page .p-note {
+  margin: 0 0 16px;
+  font-size: 0.9375rem;
+  color: var(--p-ink-soft);
+}
+
+/* Comparison table */
+body.plans-page .table-shell {
+  border: 1px solid var(--p-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--p-bg);
+}
+
+body.plans-page .plans-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+body.plans-page .plans-table th,
+body.plans-page .plans-table td {
+  padding: 13px 14px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+body.plans-page .plans-table .feat-col,
+body.plans-page .plans-table tbody th {
+  width: 30%;
+  text-align: left;
+}
+
+body.plans-page .plans-table tbody th { font-weight: 600; }
+
+body.plans-page .plans-table thead th {
+  background: var(--p-tint);
+  border-bottom: 2px solid var(--p-line-strong);
+}
+
+body.plans-page .plans-table thead th.sel {
+  background: var(--p-col-head);
+  box-shadow: inset 0 3px 0 var(--p-accent);
+}
+
+body.plans-page .plans-table tbody td.sel,
+body.plans-page .plans-table tbody th.sel { background: var(--p-col-cell); }
+
+body.plans-page .plans-table tbody tr + tr th,
+body.plans-page .plans-table tbody tr + tr td {
+  border-top: 1px solid var(--p-line);
+}
+
+body.plans-page .plans-table tfoot td {
+  background: var(--p-tint-2);
+  border-top: 2px solid var(--p-line-strong);
+  padding: 14px 10px;
+}
+
+body.plans-page .plans-table tfoot td.sel { background: var(--p-accent-tint); }
+
+body.plans-page .plan-name,
+body.plans-page .plan-price,
+body.plans-page .plan-period { display: block; }
+
+body.plans-page .plan-name { font-size: 1rem; font-weight: 800; }
+body.plans-page .plan-price { font-size: 1.375rem; font-weight: 800; }
+body.plans-page .plan-period { font-size: 0.8125rem; font-weight: 500; color: var(--p-ink-soft); }
+
+body.plans-page .check {
+  color: var(--p-accent);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+body.plans-page .dash { color: var(--p-ink-mute); }
+
+body.plans-page .choose-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--p-accent);
+  background: var(--p-bg);
+  color: var(--p-accent-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+body.plans-page .choose-btn:hover { background: var(--p-accent-tint); }
+
+body.plans-page .choose-btn.is-selected {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+  color: #ffffff;
+}
+
+body.plans-page .selected-line {
+  margin: 14px 0 0;
+  font-size: 0.9375rem;
+}
+
+/* Order summary */
+body.plans-page .summary {
+  border: 1px solid var(--p-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--p-bg);
+  position: sticky;
+  top: 16px;
+}
+
+body.plans-page .summary-head {
+  background: var(--p-tint);
+  border-bottom: 1px solid var(--p-line);
+  padding: 16px 20px 13px;
+}
+
+body.plans-page .summary-head h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+body.plans-page .summary-body { padding: 18px 20px 20px; }
+
+/* Rochester panel — placed plan, large and clear */
+body.plans-page .rochester-panel {
+  border: 2px solid var(--p-accent);
+  background: var(--p-col-cell);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+body.plans-page .rochester-title {
+  margin: 0 0 6px;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+body.plans-page .rochester-terms {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Summary rows */
+body.plans-page .sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 7px 0;
+}
+
+body.plans-page .sum-key { font-size: 0.9375rem; color: var(--p-ink-soft); }
+body.plans-page .sum-value { font-weight: 700; text-align: right; }
+body.plans-page .sum-total { font-size: 1.375rem; font-weight: 800; }
+
+body.plans-page .sum-divider {
+  border-top: 1px solid var(--p-line);
+  margin: 10px 0;
+}
+
+/* Includes list */
+body.plans-page .includes {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--p-ink-soft);
+}
+
+body.plans-page .includes li {
+  position: relative;
+  padding: 3px 0 3px 22px;
+}
+
+body.plans-page .includes li::before {
+  position: absolute;
+  left: 0;
+  font-weight: 800;
+}
+
+body.plans-page .includes li.inc-yes::before { content: "✓"; color: var(--p-accent); }
+body.plans-page .includes li.inc-no::before { content: "—"; color: var(--p-ink-mute); }
+
+/* Fields */
+body.plans-page .field { margin-top: 16px; }
+
+body.plans-page .field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+body.plans-page .field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--p-line-strong);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  color: var(--p-ink);
+  background: var(--p-bg);
+}
+
+body.plans-page .promo-row {
+  display: flex;
+  gap: 8px;
+}
+
+body.plans-page .promo-row input { flex: 1 1 auto; min-width: 0; }
+body.plans-page .promo-apply { flex: none; padding: 10px 16px; font-size: 0.875rem; }
+
+body.plans-page .field-note {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  color: var(--p-ink-soft);
+}
+
+body.plans-page .promo-status {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--p-accent-dark);
+}
+
+body.plans-page .promo-status.is-error { color: var(--p-error); }
+
+body.plans-page .form-error {
+  margin: 14px 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--p-error);
+}
+
+body.plans-page .submit-btn {
+  width: 100%;
+  margin-top: 16px;
+}
+
+body.plans-page .fine-print {
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+  color: var(--p-ink-soft);
+}
+
+/* Confirmation */
+body.plans-page .confirmation {
+  background: var(--p-confirm-bg);
+  border: 1px solid var(--p-line);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+body.plans-page .confirm-check {
+  margin: 0 0 6px;
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--p-accent);
+}
+
+body.plans-page .confirm-h2 {
+  margin: 0 0 8px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+body.plans-page .confirm-line { margin: 0 0 14px; font-size: 0.9375rem; }
+
+body.plans-page .confirm-fields { margin: 0 0 16px; }
+
+body.plans-page .confirm-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 5px 0;
+  font-size: 0.9375rem;
+}
+
+body.plans-page .confirm-row dt { color: var(--p-ink-soft); }
+body.plans-page .confirm-row dd { margin: 0; font-weight: 700; text-align: right; }
+
+/* Footer */
+body.plans-page .p-footer {
+  margin-top: 36px;
+  border-top: 1px solid var(--p-line);
+  background: var(--p-tint-2);
+  padding: 20px 0 24px;
+  font-size: 0.9375rem;
+}
+
+body.plans-page .p-footer p { margin: 0; }
+
+body.plans-page .p-footer a {
+  color: var(--p-link);
+  font-weight: 600;
+}
+
+/* Breakpoints */
+@media (max-width: 880px) {
+  body.plans-page .p-grid { grid-template-columns: minmax(0, 1fr); }
+  body.plans-page .summary { position: static; }
+}
+
+@media (max-width: 560px) {
+  body.plans-page .pwrap { padding: 0 14px; }
+  body.plans-page .p-h1 { font-size: 1.35rem; }
+  body.plans-page .p-brand { display: none; }
+  body.plans-page .plans-table th,
+  body.plans-page .plans-table td { padding: 10px 7px; font-size: 0.8125rem; }
+  body.plans-page .plans-table .feat-col,
+  body.plans-page .plans-table tbody th { width: 27%; }
+  body.plans-page .plan-name { font-size: 0.875rem; }
+  body.plans-page .plan-price { font-size: 1.0625rem; }
+  body.plans-page .choose-btn { font-size: 0.75rem; }
+}

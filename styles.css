@@ -674,3 +674,5 @@ body.plans-page .p-footer a {
   body.plans-page .plan-price { font-size: 1.0625rem; }
   body.plans-page .choose-btn { font-size: 0.75rem; }
 }
+
+.brand-logo { display: block; height: 72px; width: auto; }

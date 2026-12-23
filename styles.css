@@ -23,6 +23,7 @@
 .ck-brand { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
 
 .ck-hero { padding: 48px 0 40px; }
+.ck-frontload { margin: 0 0 20px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--muted); }
 .ck-notice { margin: 0 0 28px; font-size: 16px; font-weight: 600; line-height: 1.5; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .ck-hero h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
 .ck-tag { margin: 0 0 8px; font-size: 20px; font-weight: 600; line-height: 1.4; }

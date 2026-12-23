@@ -1,0 +1,92 @@
+/* cup+key v2 — structure conveys. Scoped under .ck so it renders the same
+   on the page and in any preview. White, one brass accent, 8pt rhythm. */
+
+.ck {
+  --ink: #191c1f;
+  --muted: #59636e;
+  --line: #e2e5e9;
+  --brass: #9a7414;
+  --brass-dark: #7d5d0e;
+  --wash: #f8f6f1;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  text-align: left;
+}
+.ck * { box-sizing: border-box; }
+.ck .ck-in { max-width: 672px; margin: 0 auto; padding: 0 24px; }
+
+/* Header band */
+.ck-head { border-bottom: 1px solid var(--line); }
+.ck-head .ck-in { display: flex; align-items: center; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+.ck-logo { width: 40px; height: 40px; object-fit: cover; border-radius: 9px; display: block; }
+.ck-brand { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+
+/* Hero block — each line its own block, one rhythm */
+.ck-hero { padding: 48px 0 8px; }
+.ck-hero h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+.ck-tag { margin: 0 0 8px; font-size: 20px; font-weight: 600; line-height: 1.4; }
+.ck-desc { margin: 0 0 16px; font-size: 17px; color: var(--muted); }
+.ck-reddit { margin: 0; font-size: 15px; }
+.ck-reddit a { color: var(--brass-dark); font-weight: 600; }
+
+/* Sections — labeled, ruled, evenly spaced */
+.ck-sec { padding: 32px 0 8px; }
+.ck-sec + .ck-sec { border-top: 1px solid var(--line); margin-top: 24px; }
+.ck-kicker {
+  margin: 0 0 12px;
+  font-size: 12px; font-weight: 800;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--brass);
+}
+.ck-sec h2 { margin: 0 0 8px; font-size: 23px; font-weight: 800; letter-spacing: -0.01em; }
+.ck-lead { margin: 0 0 8px; font-size: 19px; font-weight: 600; line-height: 1.4; }
+.ck-sec p { margin: 0 0 8px; }
+.ck-note { font-size: 15px; color: var(--muted); margin: 0 0 8px; }
+
+/* The list — the one warm block */
+.ck-listbox {
+  background: var(--wash);
+  border: 1px solid #e8e2d2;
+  border-radius: 14px;
+  padding: 24px;
+  margin-top: 16px;
+}
+.ck-listbox .ck-lead:first-child { margin-top: 0; }
+.ck-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 8px; }
+.ck-btn {
+  display: inline-block; padding: 13px 22px; border-radius: 10px;
+  font-size: 16px; font-weight: 700; line-height: 1.2;
+  text-decoration: none; border: 1px solid transparent;
+}
+.ck-btn-dark { background: var(--ink); color: #fff; }
+.ck-btn-line { background: #fff; color: var(--ink); border-color: #c9ced4; }
+.ck-btn-brass { background: var(--brass); color: #fff; }
+
+/* Form stack — label above field, one column */
+.ck-form { margin-top: 16px; max-width: 480px; }
+.ck-form label { display: block; font-weight: 600; font-size: 15px; margin: 0 0 6px; }
+.ck-form input {
+  display: block; width: 100%;
+  padding: 12px 14px; margin: 0 0 16px;
+  border: 1px solid #c9ced4; border-radius: 10px;
+  font-size: 16px; font-family: inherit; background: #fff;
+}
+.ck-form .ck-btn { border: 0; cursor: pointer; }
+
+/* Story — quiet text block, one paragraph per line of his draft */
+.ck-story p { margin: 0 0 12px; max-width: 60ch; }
+.ck-story p:last-of-type { margin-bottom: 0; }
+
+/* Footer band */
+.ck-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0 36px; font-size: 15px; color: var(--muted); }
+.ck-foot p { margin: 0; }
+.ck-foot a { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .ck-hero { padding-top: 36px; }
+  .ck-hero h1 { font-size: 33px; }
+  .ck-actions .ck-btn { flex: 1 1 100%; text-align: center; }
+}

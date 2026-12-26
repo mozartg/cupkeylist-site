@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cup+key list (roc) — get the list</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=Public+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #4c1d95;
+      --yellow: #ffd400;
+      --ink: #0d0d0c;
+      --paper: #fffef8;
+      --grey: #55534a;
+      --max: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Public Sans", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 2px solid var(--ink);
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      filter: brightness(0.96);
+    }
+
+    .btn-yellow {
+      background-color: var(--yellow);
+      color: var(--ink);
+    }
+
+    .btn-paper {
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    /* Header band */
+    .site-header {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--paper);
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border: 2px solid var(--paper);
+      flex-shrink: 0;
+    }
+
+    .brand-word {
+      font-family: "Anton", sans-serif;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .header-cta {
+      padding: 9px 14px;
+      font-size: 13px;
+      border-color: var(--yellow);
+      box-shadow: none;
+      white-space: nowrap;
+    }
+
+    /* Purple hero */
+    .hero {
+      background-color: var(--purple);
+      color: var(--paper);
+      border-bottom: 2px solid var(--ink);
+      padding: 40px 0 44px;
+    }
+
+    .hero-chip {
+      display: inline-block;
+      background-color: var(--yellow);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 2px solid var(--ink);
+      box-shadow: none;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: "Public Sans", sans-serif;
+      font-weight: 800;
+      color: var(--paper);
+      font-size: clamp(1.3rem, 4.4vw, 2.4rem);
+      line-height: 1.15;
+      margin: 0 0 18px;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+      line-height: 1.45;
+      max-width: 680px;
+      margin: 0 0 24px;
+    }
+
+    .stamp-box {
+      background-color: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-left: 8px solid var(--yellow);
+      box-shadow: none;
+      padding: 16px 18px;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .stamp-box p {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+
+    .stamp-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .stamp-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .list-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      max-width: 680px;
+      margin: 0;
+      color: var(--paper);
+    }
+
+    .list-notes p {
+      margin: 0;
+    }
+
+    /* Plain sections */
+    .section {
+      padding: 56px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .story-lead {
+      font-family: "Public Sans", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      line-height: 1.3;
+      margin: 0 0 16px;
+      max-width: 780px;
+    }
+
+    .story-p {
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 780px;
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+
+    .story-p:last-child {
+      margin-bottom: 0;
+    }
+
+    a.text-link {
+      font-weight: 700;
+      color: var(--purple);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--ink);
+      color: var(--paper);
+      padding: 28px 0;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a {
+      color: var(--yellow);
+      text-decoration: underline;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .hero {
+        padding: 56px 0 60px;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://cupkeylist.com/" class="brand">
+        <img src="../cup-key-logo.jpg" alt="CUP+KEY">
+        <span class="brand-word">CUP+KEY</span>
+      </a>
+      <a href="https://cupkeylist.com/list.pdf" class="btn btn-yellow header-cta">Get the PDF</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-chip">Rochester, NY &middot; Current edition</div>
+        <h1>cup+key list (roc).</h1>
+        <p class="hero-lead">This page always holds the current edition of the cup+key list. When a new edition is published, it replaces the edition on this page at this same address, so the link in an email you saved still brings you to the newest list.</p>
+        <div class="stamp-box">
+          <p class="stamp-line">Edition of December 22, 2026 &middot; 265 listings &middot; Next edition December 26, 2026</p>
+          <p>A new edition is built every night and is published on this page when it has been verified. If the stamp above shows an older date, this page still holds the newest published edition.</p>
+        </div>
+        <div class="btn-row">
+          <a href="https://cupkeylist.com/list.pdf" class="btn btn-yellow">Get the PDF</a>
+          <a href="https://cupkeylist.com/sheet.html" class="btn btn-paper">Open the web sheet</a>
+        </div>
+        <div class="list-notes">
+          <p>What each listing says is the listing's own words. cup+key does not guarantee a home is still available, or that rent or terms have not changed. Please check with the manager before you go.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="story-lead">If you are in crisis, go to our <a class="text-link" href="https://cupkeylist.com/#resources">emergency community resources</a>.</p>
+        <p class="story-p">Dial 2-1-1 for crisis housing, open 24 hours a day.</p>
+        <p class="story-p">If you can support the list, you can <a class="text-link" href="https://buymeacoffee.com/cupkeylist">buy me a cup of coffee</a> directly.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>We want to work with housing advocates. Partnerships - <a href="mailto:hello@cupkeylist.com">hello@cupkeylist.com</a> / <a href="tel:+15853717793">(585) 371-7793</a></p>
+    </div>
+  </footer>
+</body>
+</html>
